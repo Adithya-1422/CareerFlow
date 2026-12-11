@@ -1,0 +1,506 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --secondary: #64748b;
+  --border: #e2e8f0;
+  --surface: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom text selection */
+
+::selection {
+  background: #a7f3d0;
+  color: #064e3b;
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Interactive elements */
+
+button {
+  cursor: pointer;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 4px;
+}
+
+/* Entrance animation */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+/* Floating animation */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   CAREERFLOW DARK MODE
+   ========================================= */
+
+html[data-theme="dark"] .careerflow-workspace {
+  color-scheme: dark;
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* WORKSPACE BACKGROUNDS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-white {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .bg-slate-100 {
+  background-color: #334155 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .bg-slate-200 {
+  background-color: #475569 !important;
+}
+
+/* PRIMARY TEXT */
+
+html[data-theme="dark"] .careerflow-workspace .text-slate-950,
+html[data-theme="dark"] .careerflow-workspace .text-slate-900,
+html[data-theme="dark"] .careerflow-workspace .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-slate-700,
+html[data-theme="dark"] .careerflow-workspace .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* BORDERS */
+
+html[data-theme="dark"] .careerflow-workspace .border-slate-100,
+html[data-theme="dark"] .careerflow-workspace .border-slate-200,
+html[data-theme="dark"] .careerflow-workspace .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .divide-slate-100 > :not(:last-child),
+html[data-theme="dark"] .careerflow-workspace .divide-slate-200 > :not(:last-child) {
+  border-color: #334155 !important;
+}
+
+/* EMERALD COMPONENTS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-emerald-50 {
+  background-color: #064e3b55 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .bg-emerald-100 {
+  background-color: #064e3b !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-emerald-600,
+html[data-theme="dark"] .careerflow-workspace .text-emerald-700,
+html[data-theme="dark"] .careerflow-workspace .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .border-emerald-100,
+html[data-theme="dark"] .careerflow-workspace .border-emerald-200 {
+  border-color: #065f46 !important;
+}
+
+/* BLUE COMPONENTS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-blue-50 {
+  background-color: #1e3a5f !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-blue-600,
+html[data-theme="dark"] .careerflow-workspace .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .border-blue-200 {
+  border-color: #1e40af !important;
+}
+
+/* AMBER COMPONENTS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-amber-50 {
+  background-color: #451a0355 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-amber-600,
+html[data-theme="dark"] .careerflow-workspace .text-amber-700,
+html[data-theme="dark"] .careerflow-workspace .text-amber-800 {
+  color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .border-amber-200 {
+  border-color: #92400e !important;
+}
+
+/* RED COMPONENTS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-red-50 {
+  background-color: #450a0a66 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-red-500,
+html[data-theme="dark"] .careerflow-workspace .text-red-600,
+html[data-theme="dark"] .careerflow-workspace .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .border-red-100,
+html[data-theme="dark"] .careerflow-workspace .border-red-200 {
+  border-color: #7f1d1d !important;
+}
+
+/* VIOLET COMPONENTS */
+
+html[data-theme="dark"] .careerflow-workspace .bg-violet-50 {
+  background-color: #2e106566 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .text-violet-600,
+html[data-theme="dark"] .careerflow-workspace .text-violet-700 {
+  color: #c4b5fd !important;
+}
+
+/* HOVER EFFECTS */
+
+html[data-theme="dark"] .careerflow-workspace .hover\:bg-slate-50:hover,
+html[data-theme="dark"] .careerflow-workspace .hover\:bg-slate-100:hover {
+  background-color: #334155 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .hover\:bg-emerald-50:hover {
+  background-color: #064e3b !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .hover\:text-slate-900:hover {
+  color: #f8fafc !important;
+}
+
+/* FORM INPUTS */
+
+html[data-theme="dark"] .careerflow-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] .careerflow-workspace select,
+html[data-theme="dark"] .careerflow-workspace textarea {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace input::placeholder,
+html[data-theme="dark"] .careerflow-workspace textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="dark"] .careerflow-workspace input:focus,
+html[data-theme="dark"] .careerflow-workspace select:focus,
+html[data-theme="dark"] .careerflow-workspace textarea:focus {
+  border-color: #10b981 !important;
+}
+
+/* TABLES */
+
+html[data-theme="dark"] .careerflow-workspace table {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .careerflow-workspace th {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .careerflow-workspace tr {
+  border-color: #334155;
+}
+
+/* RECHARTS DARK MODE */
+
+html[data-theme="dark"] .careerflow-workspace .recharts-cartesian-grid line {
+  stroke: #334155 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .recharts-cartesian-axis-tick-value {
+  fill: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .recharts-default-tooltip {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .recharts-tooltip-label {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .recharts-tooltip-item {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .recharts-tooltip-cursor {
+  fill: #33415555 !important;
+  stroke: #475569 !important;
+}
+
+/* SCROLLBAR */
+
+html[data-theme="dark"] .careerflow-workspace {
+  scrollbar-color: #475569 #0f172a;
+}
+
+/* SHADOWS */
+
+html[data-theme="dark"] .careerflow-workspace .shadow-sm {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%) !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace .shadow-xl,
+html[data-theme="dark"] .careerflow-workspace .shadow-2xl {
+  box-shadow: 0 15px 40px rgb(0 0 0 / 35%) !important;
+}
+
+/* ANIMATION PREFERENCES */
+
+html[data-animations="false"] .careerflow-workspace *,
+html[data-animations="false"] .careerflow-workspace *::before,
+html[data-animations="false"] .careerflow-workspace *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* DARK MODE HEADER FIX */
+
+html[data-theme="dark"] .careerflow-workspace header {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* HEADER BUTTONS */
+
+html[data-theme="dark"] .careerflow-workspace header button,
+html[data-theme="dark"] .careerflow-workspace header a {
+  border-color: #475569 !important;
+}
+
+/* HEADER BREADCRUMB */
+
+html[data-theme="dark"] .careerflow-workspace header .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .careerflow-workspace header .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+/* DARK MODE PAGE SCROLLBAR */
+
+html[data-theme="dark"]:has(.careerflow-workspace) {
+  scrollbar-color: #475569 #0f172a;
+}
+
+/* =========================================
+   CAREERFLOW COMPACT MODE
+   ========================================= */
+
+/* CARD PADDING */
+
+html[data-compact="true"] .careerflow-workspace .p-8 {
+  padding: 1.25rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .p-6 {
+  padding: 1rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .p-5 {
+  padding: 0.875rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .md\:p-6,
+html[data-compact="true"] .careerflow-workspace .md\:p-8 {
+  padding: 1rem !important;
+}
+
+/* GRID AND FLEX SPACING */
+
+html[data-compact="true"] .careerflow-workspace .gap-6 {
+  gap: 1rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .gap-5 {
+  gap: 0.875rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .gap-4 {
+  gap: 0.75rem !important;
+}
+
+/* VERTICAL SECTION SPACING */
+
+html[data-compact="true"] .careerflow-workspace .space-y-7 {
+  --tw-space-y-reverse: 0;
+}
+
+html[data-compact="true"] .careerflow-workspace
+.space-y-7 > :not(:last-child),
+html[data-compact="true"] .careerflow-workspace
+.space-y-6 > :not(:last-child) {
+  margin-block-start: 0 !important;
+  margin-block-end: 1rem !important;
+}
+
+/* TABLE ROWS */
+
+html[data-compact="true"] .careerflow-workspace table td,
+html[data-compact="true"] .careerflow-workspace table th {
+  padding-top: 0.625rem !important;
+  padding-bottom: 0.625rem !important;
+}
+
+/* SIDEBAR NAVIGATION */
+
+html[data-compact="true"] .careerflow-workspace aside a {
+  padding-top: 0.625rem !important;
+  padding-bottom: 0.625rem !important;
+}
+
+/* KPI NUMBERS */
+
+html[data-compact="true"] .careerflow-workspace .text-4xl {
+  font-size: 1.875rem !important;
+  line-height: 2.25rem !important;
+}
+
+/* SECTION MARGINS */
+
+html[data-compact="true"] .careerflow-workspace .mt-8 {
+  margin-top: 1.25rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .mt-6 {
+  margin-top: 1rem !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .mt-5 {
+  margin-top: 0.875rem !important;
+}
+
+/* CHART HEIGHTS */
+
+html[data-compact="true"] .careerflow-workspace .h-\[320px\] {
+  height: 260px !important;
+}
+
+html[data-compact="true"] .careerflow-workspace .h-\[240px\] {
+  height: 210px !important;
+}
